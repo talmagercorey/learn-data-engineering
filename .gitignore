@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+
+# Mac
+.DS_Store
+
+# Secrets (you'll need this in later lessons)
+.env
+
+# Data outputs: the script makes these, so the code is what matters
+*.csv
