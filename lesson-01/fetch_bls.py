@@ -37,7 +37,6 @@ def fetch(series_ids, start_year, end_year):
 def to_table(raw):
     """Turn the nested JSON into a flat table: one row per series per month."""
     rows = []
-    print(raw["Results"]["series"])
     for series in raw["Results"]["series"]:
         for obs in series["data"]:
             if not obs["period"].startswith("M") or obs["period"] == "M13":
@@ -49,7 +48,6 @@ def to_table(raw):
                 "value": obs["value"],
             })
     df = pd.DataFrame(rows)
-    print(df.head())  # like head() in R
     # BLS uses "-" for missing values; turn those into proper blanks (NA)
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
     df["date"] = pd.to_datetime(dict(year=df["year"], month=df["month"], day=1))
@@ -62,7 +60,4 @@ if __name__ == "__main__":
     df.to_csv(OUTPUT_FILE, index=False)
     print(df.tail())                     # like tail() in R
     print(f"\nSaved {len(df)} rows to {OUTPUT_FILE}")
-
-unemp = df[df["series_id"] == "LNS14000000"]
-print(f"Maximum value: {unemp.loc[unemp['value'].idxmax()]}")
 
