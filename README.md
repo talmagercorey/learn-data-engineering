@@ -1,4 +1,4 @@
-# Learn Data Engineering — by building one pipeline, one tool at a time
+# A Complete Data Engineering Pipeline Showcasing that an Economic Consultant can work in Data Engineering hehe!!!!
 
 **The idea:** You'll build one real pipeline (BLS unemployment and inflation data) from scratch.
 Each phase adds a new tool to the same project, so by the end you'll have a GitHub repo that
