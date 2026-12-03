@@ -17,7 +17,7 @@ import pandas as pd  # data frames (like a data.frame / tibble in R)
 SERIES_IDS = ["LNS14000000", "CUUR0000SA0"]
 START_YEAR = "2016"
 END_YEAR = "2026"
-OUTPUT_FILE = "unemployment_updated.csv"
+OUTPUT_FILE = "bls_data.csv"
 
 API_URL = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
